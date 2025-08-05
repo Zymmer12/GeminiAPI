@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Food Assistant</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f77df5b4;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .chat-box {
+      max-width: 800px;
+      margin: 50px auto;
+      background: rgb(248, 71, 198);
+      border-radius: 15px;
+      box-shadow: 0px 0px 15px rgba(43, 181, 64, 0.1);
+      padding: 30px;
+    }
+    .chat-bubble {
+      background-color: #d9a5f3;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 20px;
+      white-space: pre-line;
+    }
+    .title {
+      font-weight: bold;
+      font-size: 1.8rem;
+      text-align: center;
+      color: #180407;
+    }
+    .btn-food {
+      background-color: #fbf716;
+      color: rgb(249, 84, 84);
+      font-weight: bold;
+    }
+    textarea {
+      resize: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-box">
+    <div class="title">🍔FAT BOY </div>
+
+    <form method="post" class="mt-4">
+      <div class="mb-3">
+        <label for="prompt" class="form-label">พิมพ์คำถามของคุณ เช่น "ช่วยแนะนำชื่อเมนูใหม่"</label>
+        <textarea name="prompt" class="form-control" rows="4" placeholder="ตัวอย่าง: สร้างคำโฆษณาสำหรับเมนูอาหารใหม่..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-food">ถาม AI</button>
+    </form>
+
+    {% if result %}
+    <div class="chat-bubble">
+      <strong>🤍คำตอบจากหัวใจ:</strong><br>
+      {{ result }}
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>
